@@ -124,7 +124,7 @@ Match Engine
 ├── ScoreManager
 │   ├── Goals: increment, validate
 │   ├── Undo Buffer: 1-minute rollback
-│   └── Rules: Configurable (see 3.2.1)
+│   └── Rules: Configurable
 ├── TimerService
 │   ├── Countdown: Configurable duration
 │   ├── Sync: Server-authoritative
@@ -135,51 +135,7 @@ Match Engine
     └── Immutable history
 ```
 
-#### 3.2.1 Configurable Match Rules
-
-Rules are stored per-match or per-field-session, allowing flexibility:
-
-| Rule | Default | Description |
-|------|---------|-------------|
-| `duration` | 300s (5 min) | Match duration in seconds |
-| `maxGoals` | 2 | Goals that end the match early |
-| `winningTeamStays` | true | Winners stay on field for next match |
-| `drawBehavior` | 'both_leave' | What happens on draw: 'both_leave', 'home_stays', 'away_stays', 'replay' |
-| `goalScorerStays` | true | Scorer remains on field |
-| `minPlayers` | 4 | Minimum players to start |
-| `maxPlayersPerTeam` | - | e.g., 4-8, configured by organizer per event/field |
-| `halfDuration` | null | If set, split match into halves |
-
-**Default Rule Set (MVP):**
-```typescript
-const DEFAULT_MATCH_RULES: MatchRules = {
-  duration: 300,              // 5 minutes
-  maxGoals: 2,                // Match ends if a team scores 2 goals
-  winningTeamStays: true,     // Winning team stays for next match
-  drawBehavior: 'both_leave', // Both teams leave on draw
-  goalScorerStays: true,      // Scorer stays on field
-  minPlayers: 4,
-  maxPlayersPerTeam: 6,       // Default placeholder, should be configured by organizer
-  halfDuration: null,         // No halves by default
-};
-```
-
-**Match End Conditions:**
-1. Timer reaches `duration` → Check score
-2. Team scores `maxGoals` → Match ends immediately
-3. Organizer manually ends match
-
-**Post-Match Behavior (based on score):**
-```
-Score: 2-0, 2-1 → Winning team stays, new challenger rotates in
-Score: 1-0, 1-1 → Winning team stays (if applicable), or both leave
-Score: 0-0     → Both teams rotate out
-```
-
-**Rule Override Levels:**
-1. **Global default** - Platform-wide settings
-2. **Field/Session** - Specific to a field or time slot
-3. **Per-match** - Override for a specific match
+> **Note:** For detailed rules configuration (duration, maxGoals, winningTeamStays, etc.), see [API.md](./API.md#43-rules-enforcement-configurable).
 
 ### 3.3 Matchmaking & Rotation System
 
@@ -202,54 +158,7 @@ Match Session (one field, continuous play)
     └── Status: UPCOMING
 ```
 
-#### 3.3.1 Bench System
-
-| Concept | Description |
-|---------|-------------|
-| **Bench** | FIFO queue of players waiting to play |
-| **Max wait** | 2 full teams = 2 matches; 1 full team = 1 match |
-| **Bench access** | Can view live score, chat, and receive notifications |
-
-#### 3.3.2 Team Generation Rules
-
-1. **Auto-generation**: When match starts, system pulls players from bench
-2. **Team balancing**: Follows matchmaking algorithm (skill-based)
-3. **Variable sizes**: Can be 3v4, 4v5, etc. if players are arriving late
-4. **Manual override**: Any player can adjust teams when match is `UPCOMING`
-
-#### 3.3.3 Rotation Logic
-
-```mermaid
-flowchart TB
-    A[Match N Ends] --> B{Outcome?}
-    B -->|Winner stays| C[Winner players stay]
-    C --> D[Bench players fill remaining]
-    D --> E[Match N+1 formed]
-    
-    B -->|Both leave| F[Full rotation]
-    F --> G[Bench players form new teams]
-    G --> E
-    
-    B -->|Incomplete bench| H[Loser team chooses who stays]
-    H --> E
-```
-
-#### 3.3.4 Auto-Next Match Creation
-
-- Match N+1 is created automatically when Match N starts
-- Teams are pre-generated from: winner + bench players
-- Status remains `UPCOMING` until Match N ends
-- When Match N ends, Match N+1 transitions to `LIVE`
-
-#### 3.3.5 Manual Override
-
-| Who | When | What |
-|-----|------|------|
-| Any player | Match is `UPCOMING` | Move players between teams, adjust team sizes |
-| Any player | Match is `UPCOMING` | Reorder bench queue |
-| System | Match starts | Auto-generates teams (cannot override during LIVE) |
-
-**Audit trail**: All manual overrides logged with timestamp + user ID.
+> **Note:** For detailed bench system, rotation logic, and manual override rules, see [API.md](./API.md#44-bench--rotation-system).
 
 ---
 
@@ -278,6 +187,8 @@ Weather displayed in match detail
 Players see weather before voting Yes/No/Maybe
 ```
 
+> **Note:** For API endpoints and data structure, see [API.md](./API.md#6-weather-module).
+
 ---
 
 ## 5. Attendance Voting System
@@ -300,6 +211,8 @@ Know if players will attend the match. Connected to weather for informed decisio
 | **Yes** | Will attend - enters bench queue |
 | **No** | Won't attend |
 | **Maybe** | Might attend - enters bench but lower priority, requires written reason |
+
+> **Note:** For API endpoints and vote response structure, see [API.md](./API.md#7-attendance-voting-system).
 
 ---
 
@@ -328,6 +241,8 @@ Players can add to personal calendar (ICS export)
 Attendance voting available for each generated match
 ```
 
+> **Note:** For API endpoints and schedule configuration structure, see [API.md](./API.md#8-scheduler-module-recurring-events).
+
 ---
 
 ## 7. Events Module (Multimedia)
@@ -345,8 +260,6 @@ Record memorable moments after playing - linked to event sessions, not individua
 ### 7.3 Future Phase
 
 This module is for later phase - not in MVP initial scope.
-
----
 
 ## 8. Flexible Season System
 
@@ -383,7 +296,7 @@ Season management can be refined later based on user group preferences.
 | **Organizer** | Above + create matches, manage payments, configure settings |
 | **Admin** | Above + user management, platform settings |
 
-### 4.3 Payment Security
+### 9.3 Payment Security
 
 - **QR Code**: Generated server-side, links to external payment
 - **Status Tracking**: Platform records declaration, NOT processes funds
@@ -477,51 +390,12 @@ sequenceDiagram
     DB-->>API: Updated
     API-->>MainPayer: Confirmed
 ```
-   → Organizer can revert or confirm
-   → All changes logged
 
 ---
 
-## 12. Payment Module (Separate from Matches)
+## 12. Offline Strategy
 
-### 12.1 Payment Flow
-
-```mermaid
-flowchart LR
-    subgraph MainPayer["Main Payer (pays field rent)"]
-        A1[Publishes amount]
-        A2[Upload QR photo or account]
-        A3[Set period]
-    end
-
-    subgraph Players["Players"]
-        B1[Pay off-platform]
-        B2[Mark as paid]
-        B3[Upload evidence photo]
-    end
-
-    subgraph Confirm["Confirmation"]
-        C1[One by one]
-        C2[Bulk confirm all]
-    end
-
-    A1 --> A2 --> A3
-    B1 --> B2 --> B3
-    B3 --> C1
-    B3 --> C2
-```
-
-### 12.2 Payment Timeline
-
-- **No strict deadline** - Payments not blocking match start
-- **Confirmation window**: Before day of play OR during event
-- **Tracked by dates** - Not for ranking, just visibility
-
----
-
-## 13. Offline Strategy
-
-### 13.1 Offline Capabilities
+### 12.1 Offline Capabilities
 
 | Feature | Offline Support | Sync Method |
 |---------|----------------|-------------|
@@ -531,11 +405,11 @@ flowchart LR
 | **Attendance** | Not offline - must be online | - |
 | **Payment visibility** | Cache list | Background sync |
 
-### 13.2 Conflict Resolution
+### 12.2 Conflict Resolution
 
-### 13.3 Sync Architecture
+### 12.3 Sync Architecture
 
-### 13.4 Offline Detection
+### 12.4 Offline Detection
 
 - Monitor navigator.onLine
 - Show offline indicator in UI
@@ -544,7 +418,7 @@ flowchart LR
 
 ---
 
-## 14. Environment Configuration
+## 13. Environment Configuration
 
 ```
 Development:
@@ -562,7 +436,7 @@ Production:
 
 ---
 
-## 15. Scalability Guidelines
+## 14. Scalability Guidelines
 
 ### Current MVP (Scale When Needed)
 

@@ -379,74 +379,12 @@ After match ends:
 
 The rotation manager uses these outcomes to automatically suggest next teams.
 
-### 4.4 Bench & Rotation System
-
-#### Bench Queue
-
-Players joining a match enter the bench (waiting queue):
-- **Order**: FIFO (first in, first out)
-- **View**: Bench players can view live score, chat, and receive notifications
-- **Max wait**: 2 full teams = 2 matches; 1 full team = 1 match
-
-#### Rotation Flow
-
-```
-Match N starts:
-1. System creates Match N+1 (upcoming)
-2. Teams generated from: winner + bench players
-3. Match N ends → Outcome determines rotation:
-   
-   WINNER_STAYS:
-   - Winning players stay on field
-   - Bench players fill remaining spots
-   - New players join bench
-   
-   BOTH_LEAVE:
-   - All bench players rotate in
-   - New teams auto-generated
-   
-   INCOMPLETE_BENCH:
-   - Not enough waiting players
-   - Loser team chooses who stays
-```
-
-#### Manual Override
-
-Any player can manually adjust teams when match is `UPCOMING`:
-
-```typescript
-// PUT /matches/:id/teams
-interface TeamOverrideDto {
-  homePlayers: number[];   // user IDs
-  awayPlayers: number[];   // user IDs
-  benchOrder: number[];    // reordered bench queue
-  teamSizes: {
-    home: number;
-    away: number;
-  };
-}
-```
-
-All overrides are logged with:
-- User ID who made the change
-- Timestamp
-- Previous vs new configuration
-
-#### Notifications
-
-Bench players receive notifications when:
-- Match starts (their turn is coming)
-- They're moved from bench to active team
-- Match ends (rotation complete)
-
 ### 4.4 Undo Buffer
 
 - Events can be undone within **1 minute**
 - Only one undo per event
 - Undo creates a reverse event in the log
 - Score recalculated automatically
-
----
 
 ## 5. Matchmaking Engine
 
@@ -476,17 +414,17 @@ interface TeamBalancerOptions {
 
 ## 6. Weather Module
 
-### 5.1 Purpose
+### 6.1 Purpose
 
 Help players decide to attend based on weather conditions before match.
 
-### 5.2 Data Source
+### 6.2 Data Source
 
 - Integration with external weather API (OpenWeatherMap, WeatherAPI, etc.)
 - Cached for performance
 - Updated periodically for upcoming matches
 
-### 5.3 Data Returned
+### 6.3 Data Returned
 
 ```typescript
 interface WeatherForecast {
@@ -530,7 +468,7 @@ interface VoteDto {
 
 ## 8. Scheduler Module (Recurring Events)
 
-### 7.1 Schedule Configuration
+### 8.1 Schedule Configuration
 
 ```typescript
 interface RecurringSchedule {
@@ -548,7 +486,7 @@ interface RecurringSchedule {
 }
 ```
 
-### 7.2 Auto-Match Generation
+### 8.2 Auto-Match Generation
 
 - System generates upcoming matches based on schedule
 - Players can add to personal calendar (ICS export)
@@ -558,7 +496,7 @@ interface RecurringSchedule {
 
 ## 9. Payment Flow
 
-### 6.1 Payment States
+### 9.1 Payment States
 
 ```
 PENDING → MARKED_AS_PAID → CONFIRMED
@@ -566,7 +504,7 @@ PENDING → MARKED_AS_PAID → CONFIRMED
     └───────────┴── DISPUTED ←─┘
 ```
 
-### 6.2 State Descriptions
+### 9.2 State Descriptions
 
 | State | Description | Who Can Set |
 |-------|-------------|-------------|
@@ -579,7 +517,7 @@ PENDING → MARKED_AS_PAID → CONFIRMED
 
 ## 10. Error Handling
 
-### 7.1 HTTP Error Codes
+### 10.1 HTTP Error Codes
 
 | Code | Usage |
 |------|-------|
@@ -591,7 +529,7 @@ PENDING → MARKED_AS_PAID → CONFIRMED
 | 422 | Business logic error |
 | 500 | Internal server error |
 
-### 7.2 Error Response Format
+### 10.2 Error Response Format
 
 ```typescript
 {
@@ -605,7 +543,7 @@ PENDING → MARKED_AS_PAID → CONFIRMED
 
 ## 11. Validation
 
-### 8.1 DTO Validation (class-validator)
+### 11.1 DTO Validation (class-validator)
 
 ```typescript
 // create-match.dto.ts

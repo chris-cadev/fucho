@@ -1,6 +1,6 @@
 # Fucho API
 
-> NestJS application for the Fucho platform. See [API.md](./API.md) for endpoint specifications.
+> NestJS application for the Fucho platform. See [docs/v0.0/API.md](../docs/v0.0/API.md) for endpoint specifications.
 
 ## Quick Start
 
@@ -215,7 +215,7 @@ getProfile(@Request() req) {
 
 ## WebSocket
 
-Socket.io integrated via `@nestjs/websockets`. See [API.md](./API.md) for event specifications.
+Socket.io integrated via `@nestjs/websockets`. See [docs/v0.0/API.md](../docs/v0.0/API.md) for event specifications.
 
 ## Error Handling
 
@@ -278,9 +278,9 @@ Future versions will use:
 
 ## Related Documentation
 
-- [API.md](./API.md) - Endpoint specifications
-- [ARCHITECTURE.md](./ARCHITECTURE.md) - System overview
-- [DATABASE.md](./DATABASE.md) - Data model
+- [API.md](../docs/v0.0/API.md) - Endpoint specifications
+- [ARCHITECTURE.md](../docs/v0.0/ARCHITECTURE.md) - System overview
+- [DATABASE.md](../docs/v0.0/DATABASE.md) - Data model
 
 ## Development Workflow
 

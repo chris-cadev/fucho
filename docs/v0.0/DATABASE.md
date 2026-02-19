@@ -235,15 +235,6 @@ erDiagram
     EVENT_SESSION ||--o{ EVENT_VIDEO : has
     SEASON ||--o{ SEASON_STATS : has
 ```
-       │     │   RefreshToken   │
-       │     ├──────────────────┤
-       │     │ id                │
-       │────<│ userId            │
-       │     │ token             │
-       │     │ expiresAt         │
-       │     │ createdAt         │
-       │     └──────────────────┘
-```
 
 ---
 
@@ -676,8 +667,8 @@ export const seasonStats = pgTable('season_stats', {
 
 ```typescript
 // database/schema/index.ts
-export';
-export * from * from './users './matches';
+export * from './users';
+export * from './matches';
 export * from './teams';
 export * from './match-players';
 export * from './match-events';

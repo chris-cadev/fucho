@@ -2,6 +2,19 @@
 
 Football match management platform with live scoring, team rotation, and player statistics.
 
+**Status:** MVP in development
+
+## Overview
+
+Fucho centralizes organization, payments, gameplay control, statistics, and match history for amateur football sessions ("retas"). It reduces organizer operational load by at least 70% through automation.
+
+**Key Features:**
+- Live match scoring with real-time sync
+- Automatic team rotation and matchmaking
+- Player attendance voting with weather integration
+- Payment tracking (field rent)
+- Player statistics and rankings
+
 ## Quick Start
 
 ```bash
@@ -36,32 +49,27 @@ For local development without Docker:
 fucho/
 ├── api/          # NestJS backend
 ├── shared/       # Shared types/utilities
-├── docs/         # Documentation
-│   └── v0.0/     # Current version docs
-└── docker-compose.yml
+└── docs/         # Documentation
+    └── v0.0/     # Current version docs
 ```
+
+> Mobile (React Native) and Web (Next.js) apps are planned for future development.
 
 ## Documentation
 
-### Project documentation 
-
-All documentation related to the project (v0.0) is in [`docs/v0.0/`](./docs/v0.0/):
+All documentation is in [`docs/v0.0/`](./docs/v0.0/):
 
 | Document | Description |
 |----------|-------------|
+| [PRD.md](./docs/v0.0/PRD.md) | Product requirements, vision, success metrics |
+| [HCI.md](./docs/v0.0/HCI.md) | Human-computer interaction guidelines |
 | [ARCHITECTURE.md](./docs/v0.0/ARCHITECTURE.md) | System overview, tech stack, data flow |
 | [API.md](./docs/v0.0/API.md) | REST endpoints, WebSocket events, match engine |
 | [DATABASE.md](./docs/v0.0/DATABASE.md) | Data model, schema design |
-| [MOBILE.md](./docs/v0.0/MOBILE.md) | React Native architecture |
-| [WEB.md](./docs/v0.0/WEB.md) | Next.js architecture |
+| [MOBILE.md](./docs/v0.0/MOBILE.md) | React Native architecture (planned) |
+| [WEB.md](./docs/v0.0/WEB.md) | Next.js architecture (planned) |
 
-### API documentation
-
-The documentation related to the API project
-
-| Document | Description |
-|----------|-------------|
-| [api/README.md](./api/README.md) | API developer guide (setup, testing) |
+For API development setup, see [api/README.md](./api/README.md).
 
 ## Tech Stack
 
@@ -89,3 +97,7 @@ bun run start:dev
 ## License
 
 MIT
+
+## Contact
+
+Christian Camacho - [GitHub](https://github.com/ccamacho)
