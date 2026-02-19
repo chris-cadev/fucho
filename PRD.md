@@ -1,356 +1,369 @@
 # 📄 PRODUCT REQUIREMENTS DOCUMENT
 
-## Proyecto: Plataforma Centralizada para Retas de Fútbol
+## Project: Centralized Platform for Soccer Pickup Games
 
-**Versión:** 1.0
-**Fecha:** 2026
-**Autor:** [[Christian Camacho]]
-
----
-
-## 1. Visión del Producto
-
-### 1.1 Problema
-
-La organización de retas de fútbol amateur depende actualmente de:
-
-* Grupos de WhatsApp
-* Memoria colectiva
-* Cobros manuales
-* Acuerdos verbales
-* Registros informales
-
-Esto genera:
-
-* Pérdida de tiempo
-* Confusión
-* Desorganización
-* Sobrecarga en el organizador
+**Version:** 0.0
+**Date:** 2026
+**Author:** [[Christian Camacho]]
 
 ---
 
-### 1.2 Solución
+## 1. Product Vision
 
-Una plataforma digital (móvil + web) que centraliza:
+### 1.1 Problem
 
-* Organización
-* Pagos
-* Juego
-* Estadísticas
-* Historial
+Organizing pickup soccer games currently depends on:
 
-Automatizando procesos y reduciendo fricción.
+* WhatsApp groups
+* Collective memory
+* Manual payments
+* Verbal agreements
+* Informal records
 
----
+This creates:
 
-### 1.3 Objetivo Principal
-
-Reducir en al menos 70% la carga operativa del organizador.
-
----
-
-## 2. Usuarios Objetivo
-
-### 2.1 Usuario Primario
-
-* Jugadores recurrentes (16–40 años)
-* Juegan 1–3 veces por semana
-* Todos usan smartphone
-
-### 2.2 Usuario Secundario
-
-* Organizadores
-* Capitanes
-* Administradores
+* Wasted time
+* Confusion
+* Disorganization
+* Organizer overload
 
 ---
 
-## 3. Principios de Diseño (HCI)
+### 1.2 Solution
 
-### 3.1 Reducción de Carga Cognitiva
+A digital platform (mobile + web) that centralizes:
 
-* Máximo 3 interacciones por tarea frecuente
-* Uso de valores por defecto
-* Automatización progresiva
+* Organization
+* Payments
+* Gameplay
+* Statistics
+* History
 
-### 3.2 Visibilidad del Sistema
-
-Siempre mostrar:
-
-* Estado del partido
-* Pagos
-* Turnos
-* Tiempo
-* Equipos
+Automating processes and reducing friction.
 
 ---
 
-### 3.3 Prevención de Errores
+### 1.3 Main Goal
 
-* Confirmación colectiva
-* Historial editable
-* Validación cruzada
+Reduce the organizer's operational burden by at least 70%.
 
 ---
 
-### 3.4 Reconocimiento sobre Memoria
+## 2. Target Users
 
-* Reglas visibles
-* Datos accesibles
-* Contexto permanente
+### 2.1 Primary User
+
+* Regular players (16–40 years old)
+* Play 1–3 times per week
+* All use smartphones
+
+### 2.2 Secondary User
+
+* Organizers
+* Captains
+* Administrators
 
 ---
 
-## 4. Casos de Uso
+## 3. Design Principles (HCI)
 
-### 4.1 Antes del Partido
+### 3.1 Cognitive Load Reduction
 
-* Ver clima
-* Votar asistencia
-* Confirmar cancha
-* Realizar pago
-* Recibir recordatorios
+* Maximum 3 interactions per frequent task
+* Use of defaults
+* Progressive automation
 
-### 4.2 Durante el Partido
+### 3.2 System Visibility
 
-* Iniciar cronómetro
-* Mostrar marcador
-* Registrar eventos
+Always display:
+
+* Match status
+* Payments
+* Turns
+* Time
+* Teams
+
+---
+
+### 3.3 Error Prevention
+
+* Collective confirmation
+* Editable history
+* Cross-validation
+
+---
+
+### 3.4 Recognition Over Memory
+
+* Visible rules
+* Accessible data
+* Permanent context
+
+---
+
+## 4. Use Cases
+
+### 4.1 Before the Match
+
+* View weather
+* Vote on attendance
+* Confirm field
+* Make payment
+* Receive reminders
+
+### 4.2 During the Match
+
+* Start timer
+* Show scoreboard
+* Record events
 * Auto matchmaking
-* Control de rotaciones
+* Rotation control
 
-### 4.3 Después del Partido
+### 4.3 After the Match
 
-* Ver estadísticas
-* Subir links de video
-* Consultar rankings
-* Recibir resumen
+* View statistics
+* Upload video links
+* Check rankings
+* Receive summary
 
 ---
 
 ## 5. User Journey
 
-### 5.1 Jugador
+### 5.1 Player
 
-1. Recibe invitación
-2. Confirma asistencia
-3. Realiza pago
-4. Llega a la cancha
-5. Juega
-6. Consulta resultados
+1. Receives invitation
+2. Confirms attendance
+3. Makes payment
+4. Arrives at field
+5. Plays
+6. Checks results
 
-### 5.2 Organizador
+### 5.2 Organizer
 
-1. Programa sesión
-2. Publica datos de pago
-3. Supervisa juego
-4. Participa
-
----
-
-## 6. Funcionalidades
+1. Schedules session
+2. Posts payment details
+3. Oversees game
+4. Participates
 
 ---
 
-### 6.1 Organización
-
-* Programación automática
-* Votaciones
-* Gestión de canchas
-* Pronóstico climático
-* Invitaciones
+## 6. Features
 
 ---
 
-### 6.2 Pagos
+### 6.1 Organization
 
-* Cuenta privada visible solo a participantes
-* Confirmación
-* Historial
-* Estado pendiente/pagado
+* Automatic scheduling
+* Attendance voting (Yes/No, Maybe with written reason)
+* Field management
+* Weather forecast
+* Invitations
 
 ---
 
-### 6.3 Juego
+### 6.2 Payments
 
-* Cronómetro compartido
-* Marcador en tiempo real
-* Reglas integradas
-* Registro de faltas
-* Registro de tiros
+* Private account visible only to participants
+* Confirmation
+* History
+* Pending/paid status
+
+---
+
+### 6.3 Gameplay
+
+* Shared timer
+* Real-time scoreboard
+* Integrated rules
+* Foul recording
+* Shot recording
 
 ---
 
 ### 6.4 Matchmaking
 
-* Equipos automáticos
-* Balance por nivel
-* Rotación inteligente
-* Gestión de fatiga
+* Automatic teams
+* Level balancing
+* Smart rotation
+* Fatigue management
 
 ---
 
-### 6.5 Estadísticas
+### 6.5 Statistics
 
-* Ranking general
+* Overall ranking
 * MVP
-* Goleo
-* Asistencias
-* Historial anual
+* Goals
+* Assists
 
 ---
 
-### 6.6 Multimedia
+### 6.6 Multimedia (Next Phase)
 
-* Registro de links externos (YouTube)
-* Asociación a partidos
-
----
-
-### 6.7 Automatización
-
-* Recordatorios
-* Reportes automáticos
-* Programación recurrente
-* Modo organizador automático
+* External link recording (YouTube)
+* Association with matches
+* Functionality for next product phase
 
 ---
 
-## 7. Reglas del Juego
+### 6.7 Seasons
 
-* Duración: 5 minutos
-* Empate: ambos equipos salen
-* Gol: permanece el anotador
-* Dos goles: fin inmediato
-* Validación colectiva
+Flexible system for grouping matches and generating statistics:
+
+* **Configurable name**: Q1, Q2, Semester, Custom
+* **Flexible duration**: Quarterly, monthly, or group-defined
+* **Season statistics**: Rankings, MVP, top scorers
+* The season system can be refined later based on group preferences
 
 ---
 
-## 8. Requerimientos Técnicos
+### 6.8 Automation
 
-### 8.1 Arquitectura
+* Reminders
+* Automatic reports
+* Recurring scheduling
+* Automatic organizer mode
 
-* Backend: API central REST/GraphQL
+---
+
+## 7. Game Rules
+
+* Duration: 5 minutes
+* Tie: both teams stay out
+* Goal: scorer remains
+* Two goals: immediate end
+* Collective validation
+* Undo score: 1 minute window to correct human errors
+* Pause/Resume: Organizer can pause and resume the match
+
+---
+
+## 8. Technical Requirements
+
+### 8.1 Architecture
+
+* Backend: REST/GraphQL central API
 * Auth: JWT/OAuth
 * DB: PostgreSQL
 * Cache: Redis
 
 ### 8.2 Frontend
 
-* Mobile: Flutter / React Native
+* Mobile: React Native
 * Web: React / Next.js
 
-### 8.3 Integraciones
+### 8.3 Integrations
 
-* Clima API
-* Pagos
+* Weather API
+* Payments
 * Google Maps
 * YouTube
 
 ---
 
-## 9. Modelo de Datos
+## 9. Data Model
 
-### 9.1 Entidades Principales
+### 9.1 Main Entities
 
-* Usuario
-* Partido
-* Equipo
-* Evento
-* Pago
-* Cancha
+* User
+* Match
+* Team
+* Event
+* Payment
+* Field
 * Video
-* Temporada
+* Season
 
 ---
 
-## 10. Seguridad y Privacidad
+## 10. Security & Privacy
 
-* Cifrado de pagos
-* Control de acceso
+* Payment encryption
+* Access control
 * Roles
-* Protección de datos
+* Data protection
 
 ---
 
-## 11. MVP (Versión Inicial)
+## 11. MVP (Initial Version)
 
-### Incluye
+### Includes
 
-* Registro de usuarios
-* Programación
-* Cronómetro
-* Marcador
-* Votaciones
-* Pagos
-* Rankings básicos
+* User registration
+* Scheduling
+* Timer
+* Scoreboard
+* Attendance voting (Yes/No, Maybe with reason)
+* Payments
+* Basic rankings
 
-### Excluye
+### Excludes
 
-* IA avanzada
+* Advanced AI
 * Marketplace
-* Moderación automática
+* Automatic moderation
 
 ---
 
-## 12. Métricas de Éxito
+## 12. Success Metrics
 
-* Retención mensual
-* % automatización
-* Usuarios activos
-* Tiempo ahorrado
-* Partidos registrados
+* Monthly retention
+* % automation
+* Active users
+* Time saved
+* Registered matches
 
 ---
 
 ## 13. Roadmap
 
-### Fase 1 (0–3 meses)
+### Phase 1 (0–3 months)
 
 * MVP
-* Beta cerrada
+* Closed beta
 
-### Fase 2 (3–6 meses)
+### Phase 2 (3–6 months)
 
-* Automatización
-* Matchmaking avanzado
+* Automation
+* Advanced matchmaking
 
-### Fase 3 (6–12 meses)
+### Phase 3 (6–12 months)
 
-* IA predictiva
-* Escalamiento
-
----
-
-## 14. Gobernanza del PRD
-
-* Versionado semántico
-* Registro de cambios
-* Revisión mensual
+* Predictive AI
+* Scaling
 
 ---
 
-## 15. Instrucciones para IA
+## 14. PRD Governance
 
-Este documento es la fuente principal del producto.
-
-Reglas:
-
-1. No contradigas este PRD.
-2. Prioriza HCI.
-3. Minimiza fricción.
-4. Respeta reglas del juego.
-5. Mantén centralización.
-6. Propón mejoras alineadas.
+* Semantic versioning
+* Change log
+* Monthly review
 
 ---
 
-# ✅ Prompt Base para Usar con IA
+## 15. Instructions for AI
 
-Guarda este prompt:
+This document is the main product source.
 
-> Usa el PRD adjunto como contexto principal.
-> No elimines funcionalidades existentes.
-> Si propones cambios, indícalos claramente.
-> Prioriza reducción de carga cognitiva.
-> Mantén compatibilidad con el MVP.
+Rules:
+
+1. Do not contradict this PRD.
+2. Prioritize HCI.
+3. Minimize friction.
+4. Respect game rules.
+5. Maintain centralization.
+6. Propose aligned improvements.
+
+---
+
+# ✅ Base Prompt for Using with AI
+
+Save this prompt:
+
+> Use the attached PRD as main context.
+> Do not remove existing functionality.
+> If proposing changes, clearly indicate them.
+> Prioritize cognitive load reduction.
+> Maintain compatibility with the MVP.

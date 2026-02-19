@@ -160,15 +160,22 @@ Users must understand whether the platform has confirmed a payment or merely rec
 
 ### Payment Responsibility Rules
 
-* Platform must explicitly state: “Payment executed externally via your bank.”
+* Platform must explicitly state: "Payment executed externally via your bank."
 * Payment status must distinguish:
 
   * Pending
   * Marked as Paid (Unverified)
   * Confirmed by Organizer
 * System must never imply funds have been received unless verified.
-* Organizer confirmation required for status “Confirmed.”
+* Organizer confirmation required for status "Confirmed."
 * All payment state changes logged with timestamp and actor.
+
+### Attendance Voting Rules
+
+* **Yes** and **No** are the primary responses.
+* **Maybe** requires a written reason (e.g., "depends on work", "might be late").
+* Vote reasons visible to organizer for planning purposes.
+* Voting connected to weather information for informed decisions.
 
 ---
 
@@ -176,7 +183,7 @@ Users must understand whether the platform has confirmed a payment or merely rec
 
 ### Match & Score
 
-* 30-second undo for score changes.
+* 1-minute undo for score changes.
 * Double confirmation for reset.
 * Cannot finalize match while timer active.
 * Score decrement protected via undo buffer.
